@@ -1,0 +1,57 @@
+# SharpSite
+
+SharpSite ist ein deutsches Kleingewerbe, das professionelle Websites für lokale Unternehmen, Handwerker und Dienstleister baut. Der Fokus liegt auf modernem Design, schnellen Ladezeiten und lokaler Auffindbarkeit (SEO).
+
+## Kontakt
+
+- Website: https://sharpsite.de
+- E-Mail: sharpsite@outlook.de
+
+## Standort
+
+Deutschland – Kunden aus ganz Deutschland, Schwerpunkt lokale Betriebe.
+
+## Leistungen
+
+- Design & Aufbau individueller Websites (kein Template von der Stange)
+- Mobiloptimierung (Smartphone, Tablet, Desktop)
+- Lokale SEO – bessere Sichtbarkeit bei regionalen Suchanfragen
+- Kontaktformular-Integration
+- Google Maps Einbindung
+- Kurze Ladezeiten durch schlanken Code
+- Persönlicher Support auch nach Fertigstellung
+
+## Preise
+
+SharpSite bietet drei Pakete an. Konkrete Preise werden auf Anfrage genannt.
+
+### Minimal Paket
+- Einseitige Website
+- Kontaktbereich
+- Mobiloptimiert
+- Grundlegendes SEO-Setup
+- Preis: auf Anfrage
+
+### Standard Paket (beliebt)
+- Mehrere Unterseiten
+- Leistungsübersicht
+- Galerie / Referenzen
+- Kontaktformular
+- Google Maps Einbindung
+- Mobiloptimiert & schnell
+- Preis: auf Anfrage
+
+### Premium Paket
+- Alles aus dem Standard Paket
+- Individuelle Sonderwünsche
+- Erweiterte SEO-Optimierung
+- Laufende Betreuung
+- Preis: auf Anfrage
+
+## Anfragen
+
+Interessenten können über das Kontaktformular auf https://sharpsite.de/#kontakt oder direkt per E-Mail an sharpsite@outlook.de Kontakt aufnehmen.
+
+## Rechtliches
+
+Impressum: https://sharpsite.de/impressum.html

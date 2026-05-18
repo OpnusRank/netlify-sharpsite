@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2GS9CMDNBS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  if (localStorage.getItem('cookie_consent') === 'accepted') {
+    gtag('config', 'G-2GS9CMDNBS');
+  } else {
+    gtag('consent', 'default', { analytics_storage: 'denied' });
+  }
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SharpSite – Websites für lokale Unternehmen</title>
+<meta name="description" content="SharpSite baut professionelle Websites für Handwerker und lokale Dienstleister – modern, mobiloptimiert und ohne unnötiges Beiwerk.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="SharpSite">
+<meta name="keywords" content="Website erstellen, lokale Unternehmen, Handwerker Website, professionelle Website, SharpSite, Webdesign">
+
+<!-- Open Graph (für Social Media & Google-Vorschau) -->
+<meta property="og:title" content="SharpSite – Websites für lokale Unternehmen">
+<meta property="og:description" content="Professionelle Websites für Handwerker und Dienstleister. Klar, schnell und mobiloptimiert.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sharpsite.de">
+<meta property="og:site_name" content="SharpSite">
+<meta property="og:locale" content="de_DE">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SharpSite – Websites für lokale Unternehmen">
+<meta name="twitter:description" content="Professionelle Websites für Handwerker und Dienstleister.">
+
+<!-- Canonical URL -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231B2632'/%3E%3Ctext x='16' y='23' font-family='Georgia%2C serif' font-size='22' font-weight='700' fill='%23FFB162' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://sharpsite.de">
+
+<!-- Sitemap -->
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+
+<!-- LLMs -->
+<link rel="llms" type="text/plain" href="/llms.txt">
+
+<!-- Structured Data (hilft Google, die richtige Info anzuzeigen) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "SharpSite",
+  "description": "Professionelle Websites für Handwerker und lokale Dienstleister",
+  "url": "https://sharpsite.de",
+  "email": "sharpsite@outlook.de",
+  "areaServed": "DE",
+  "serviceType": "Webdesign"
+}
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #1B2632;
+    --white: #EEE9DF;
+    --accent: #FFB162;
+    --gray: #8a8f9a;
+    --light-gray: #C9C1B1;
+  }
+
+  html { scroll-behavior: smooth; }
+  .page-wrap { overflow-x: clip; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  /* ── SKELETON ── */
+  #skeleton {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  #skeleton.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* shimmer keyframe */
+  @keyframes shimmer {
+    0%   { background-position: -600px 0; }
+    100% { background-position:  600px 0; }
+  }
+
+  .sk {
+    background: linear-gradient(
+      90deg,
+      rgba(240,231,213,0.06) 25%,
+      rgba(240,231,213,0.12) 50%,
+      rgba(240,231,213,0.06) 75%
+    );
+    background-size: 600px 100%;
+    animation: shimmer 1.6s infinite linear;
+    border-radius: 2px;
+  }
+
+  /* Nav skeleton */
+  .sk-nav {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    border-bottom: 1px solid rgba(240,231,213,0.07);
+    flex-shrink: 0;
+  }
+  .sk-logo { width: 130px; height: 22px; }
+  .sk-nav-links { display: flex; gap: 1.5rem; }
+  .sk-nav-link { height: 12px; border-radius: 2px; }
+
+  /* Hero skeleton */
+  .sk-hero {
+    flex: 1;
+    padding: 8rem 5vw 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.4rem;
+    position: relative;
+  }
+  .sk-label  { width: 180px; height: 10px; }
+  .sk-h1-l1  { width: min(680px, 85vw); height: clamp(40px, 7vw, 72px); border-radius: 3px; }
+  .sk-h1-l2  { width: min(520px, 70vw); height: clamp(40px, 7vw, 72px); border-radius: 3px; }
+  .sk-h1-l3  { width: min(420px, 60vw); height: clamp(40px, 7vw, 72px); border-radius: 3px; }
+  .sk-sub    { width: min(380px, 80vw); height: 14px; margin-top: 0.6rem; }
+  .sk-sub2   { width: min(300px, 65vw); height: 14px; }
+
+  .sk-actions { display: flex; gap: 1rem; margin-top: 1rem; }
+  .sk-btn     { height: 46px; border-radius: 2px; }
+  .sk-btn-p   { width: 160px; }
+  .sk-btn-o   { width: 130px; }
+
+  /* Orb ghost for atmosphere */
+  .sk-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255,177,98,0.07) 0%, transparent 70%);
+    filter: blur(60px);
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .sk-orb-1 { width: 500px; height: 500px; top: -10%; right: -8%; }
+
+  /* ── NAV ── */
+  /* Logo fixed top-left */
+  .nav-logo-bar {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    padding: 1.4rem 5vw;
+    pointer-events: none;
+  }
+
+  .logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    pointer-events: all;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .logo.visible { opacity: 1; transform: translateY(0); }
+  .logo.scrolled-away { opacity: 0 !important; transform: translateY(-8px) !important; pointer-events: none; }
+  .logo span { color: var(--accent); }
+
+  /* Kontakt pill glow when at bottom */
+  .nav-island a.nav-cta.at-bottom {
+    background: rgba(255,177,98,1) !important;
+    box-shadow: 0 0 14px rgba(255,177,98,0.5);
+    transition: background 0.4s ease, box-shadow 0.4s ease !important;
+  }
+
+  /* ── TIMELINE LINE ── */
+  #timeline-track {
+    position: fixed;
+    left: calc(5vw - 20px);
+    top: 0;
+    width: 1px;
+    height: 100%;
+    z-index: 50;
+    pointer-events: none;
+  }
+  #timeline-track::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 1px;
+    height: 100%;
+    background: rgba(255,177,98,0.09);
+  }
+  #timeline-fill {
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 160px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(255,177,98,0.4) 20%,
+      rgba(240,231,213,0.90) 50%,
+      rgba(255,177,98,0.4) 80%,
+      transparent 100%
+    );
+    will-change: transform;
+    top: 0;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -3px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,177,98,0.3);
+    background: var(--black);
+    transition: border-color 0.4s, background 0.4s, transform 0.4s, box-shadow 0.4s;
+  }
+  .timeline-dot.passed {
+    border-color: var(--accent);
+    background: var(--accent);
+    transform: scale(1.35);
+    box-shadow: 0 0 6px rgba(255,177,98,0.5);
+  }
+  @media (max-width: 900px) { #timeline-track { display: none; } }
+
+  /* Dynamic Island pill */
+  .nav-island {
+    position: fixed;
+    top: 1.1rem;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0.3) scaleY(0.6);
+    transform-origin: center center;
+    z-index: 201;
+    background: rgba(15,22,38,0.6);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(240,231,213,0.09);
+    border-radius: 100px;
+    padding: 0.55rem 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(240,231,213,0.06);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      opacity   0.45s ease,
+      top       0.4s ease;
+  }
+
+  .nav-island.ready {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1) scaleY(1);
+    pointer-events: all;
+  }
+
+  /* Subtle hover */
+  .nav-island:hover {
+    background: rgba(15,22,38,0.75);
+    box-shadow: 0 6px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(240,231,213,0.09);
+  }
+
+  .nav-island a {
+    color: rgba(245,243,239,0.6);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    transition: color 0.2s, background 0.2s;
+    position: relative;
+  }
+  .nav-island a:hover { color: var(--white); background: rgba(240,231,213,0.09); }
+
+  .nav-island .island-dot {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: rgba(240,231,213,0.18);
+    flex-shrink: 0;
+  }
+
+  .nav-island .nav-cta {
+    background: var(--accent) !important;
+    color: var(--black) !important;
+    padding: 0.38rem 1rem !important;
+    font-weight: 500 !important;
+    font-size: 0.78rem !important;
+    border-radius: 100px !important;
+    letter-spacing: 0.06em !important;
+    transition: opacity 0.2s !important;
+  }
+  .nav-island .nav-cta:hover { opacity: 0.85; background: var(--accent) !important; }
+
+  /* Start-Link in der Pill – standardmäßig unsichtbar */
+  .island-start-link {
+    opacity: 0;
+    max-width: 0;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, max-width 0.35s ease, padding 0.35s ease;
+  }
+  #island-start-dot {
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  /* Wenn Logo weggescrollt ist, Start einblenden */
+  .logo-hidden .island-start-link {
+    opacity: 1;
+    max-width: 120px;
+    padding-left: 0.35rem !important;
+    padding-right: 0.35rem !important;
+    pointer-events: all;
+  }
+  .logo-hidden #island-start-dot {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Active section indicator dot */
+  .nav-island a.active-section { color: var(--white); }
+  .nav-island a.active-section::after {
+    content: '';
+    position: absolute;
+    bottom: 2px; left: 50%; transform: translateX(-50%);
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10rem 5vw 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Animated background orbs */
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(80px);
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    top: -15%; right: -10%;
+    background: radial-gradient(circle, rgba(255,177,98,0.13) 0%, transparent 70%);
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    bottom: 5%; left: -8%;
+    background: radial-gradient(circle, rgba(255,177,98,0.07) 0%, transparent 70%);
+    animation: orbFloat 11s ease-in-out infinite reverse;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50%       { transform: translateY(-30px) scale(1.04); }
+  }
+
+  /* Fine grid texture */
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,177,98,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,177,98,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3.2rem, 7.5vw, 7rem);
+    line-height: 1.02;
+    max-width: 850px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Underline draw animation on the italic word */
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -4px;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    animation: drawLine 0.7s 1.3s forwards;
+  }
+  @keyframes drawLine {
+    to { width: 100%; }
+  }
+
+  .hero-sub {
+    margin-top: 2.2rem;
+    font-size: 1.05rem;
+    color: var(--gray);
+    max-width: 460px;
+    line-height: 1.75;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  /* Scroll indicator – nur Text, kein Punkt */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 1.5rem;
+    left: calc(5vw - 20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+    z-index: 52;
+  }
+  .scroll-indicator span {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  .scroll-line { display: none; }
+  @keyframes waitPulse {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1; }
+  }
+
+  /* ── SCROLL-TRIGGERED PARALLAX on hero h1 ── */
+  /* Applied via JS */
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: opacity 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    border: 1px solid rgba(245,243,239,0.22);
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5vw; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    max-width: 560px;
+    margin-bottom: 1.5rem;
+  }
+  .section-body {
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 480px;
+    font-size: 0.95rem;
+  }
+
+  /* ── WARUM ── */
+  .warum { border-top: 1px solid rgba(240,231,213,0.09); }
+
+  .warum-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 4rem;
+  }
+  .warum-item {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,177,98,0.2);
+  }
+  .warum-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+    opacity: 0.35;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .warum-item h3 {
+    font-weight: 500;
+    font-size: 1rem;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.02em;
+  }
+  .warum-item p { color: var(--gray); font-size: 0.88rem; line-height: 1.7; }
+
+  /* ── LEISTUNGEN KARUSSELL ── */
+  .leistungen {
+    background: #111;
+    border-top: 1px solid rgba(240,231,213,0.07);
+    border-bottom: 1px solid rgba(240,231,213,0.07);
+    overflow: hidden;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .karussell-wrapper {
+    position: relative;
+    margin-top: 4rem;
+  }
+
+  .karussell-track {
+    display: flex;
+    transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+  }
+
+  .leistung-card {
+    min-width: 100%;
+    padding: 4rem 5vw;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background: #111;
+    border: 1px solid rgba(240,231,213,0.08);
+    position: relative;
+  }
+
+  .leistung-card-inner {
+    max-width: 680px;
+  }
+
+  .leistung-icon {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+    line-height: 1;
+  }
+  .leistung-icon svg {
+    display: block;
+  }
+
+  .leistung-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+  }
+
+  .leistung-card p {
+    color: var(--gray);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 520px;
+  }
+
+  /* Counter top-right */
+  .leistung-counter {
+    position: absolute;
+    top: 2.5rem;
+    right: 5vw;
+    font-family: 'DM Serif Display', serif;
+    font-size: 4rem;
+    color: rgba(255,177,98,0.65);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Navigation bar */
+  .karussell-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    padding: 0 5vw;
+  }
+
+  .karussell-btn {
+    width: 48px; height: 48px;
+    border: 1px solid rgba(240,231,213,0.15);
+    background: transparent;
+    color: var(--white);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, background 0.2s;
+    flex-shrink: 0;
+  }
+  .karussell-btn:hover { border-color: var(--accent); background: rgba(255,177,98,0.08); }
+  .karussell-btn:disabled { opacity: 0.25; cursor: default; }
+
+  /* Progress dots */
+  .karussell-dots {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .k-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(240,231,213,0.22);
+    transition: background 0.3s, transform 0.3s;
+    cursor: pointer;
+  }
+  .k-dot.active {
+    background: var(--accent);
+    transform: scale(1.4);
+  }
+
+  /* Progress bar */
+  .karussell-progress {
+    flex: 1;
+    height: 1px;
+    background: rgba(240,231,213,0.10);
+    position: relative;
+    overflow: hidden;
+  }
+  .karussell-progress-fill {
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    background: var(--accent);
+    transition: width 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  /* ── PREISE ── */
+  .preise { border-top: 1px solid rgba(240,231,213,0.09); }
+  .preis-spotlight {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 380px;
+    height: 180px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,177,98,0.13) 0%, rgba(255,177,98,0.06) 40%, rgba(255,177,98,0.02) 65%, transparent 85%);
+    pointer-events: none;
+    z-index: 20;
+    transition: left 0.45s cubic-bezier(0.25,0.46,0.45,0.94);
+    filter: blur(6px);
+  }
+  /* ── GLOW CARD (desktop only) ── */
+  .preis-card {
+    --x: 0;
+    --y: 0;
+    --xp: 0.5;
+    --hue: calc(30 + (var(--xp) * 60));
+    --spotlight-size: 280px;
+    --border-size: 1px;
+  }
+  .preis-card::before,
+  .preis-card::after {
+    pointer-events: none;
+    content: "";
+    position: absolute;
+    inset: calc(var(--border-size) * -1);
+    border: var(--border-size) solid transparent;
+    border-radius: inherit;
+    background-attachment: fixed;
+    background-size: calc(100% + (2 * var(--border-size))) calc(100% + (2 * var(--border-size)));
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    mask: linear-gradient(transparent, transparent), linear-gradient(white, white);
+    mask-clip: padding-box, border-box;
+    mask-composite: intersect;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .preis-card:hover::before,
+  .preis-card:hover::after { opacity: 1; }
+  .preis-card::before {
+    background-image: radial-gradient(
+      calc(var(--spotlight-size) * 0.75) calc(var(--spotlight-size) * 0.75) at
+      calc(var(--x) * 1px) calc(var(--y) * 1px),
+      hsl(var(--hue) 80% 55% / 0.9), transparent 100%
+    );
+    filter: brightness(2);
+  }
+  .preis-card::after {
+    background-image: radial-gradient(
+      calc(var(--spotlight-size) * 0.5) calc(var(--spotlight-size) * 0.5) at
+      calc(var(--x) * 1px) calc(var(--y) * 1px),
+      hsl(0 100% 100% / 0.15), transparent 100%
+    );
+  }
+  .preise-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+  .preise-note { font-size: 0.85rem; color: var(--gray); max-width: 300px; line-height: 1.6; }
+  .preise-note-mobile { display: none; }
+
+  .preise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; position: relative; }
+
+  @media (max-width: 1000px) and (min-width: 601px) {
+    .preise-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .preis-card { padding: 2rem 1.2rem; }
+    .preis-amount { font-size: 2rem; }
+  }
+
+  .preis-card {
+    border: 1px solid rgba(240,231,213,0.10);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .preis-card:hover { border-color: rgba(255,177,98,0.3); }
+  .preis-card.featured {
+    border-color: var(--accent);
+    background: rgba(255,177,98,0.04);
+  }
+  .preis-badge {
+    position: absolute;
+    top: -1px; left: 2rem;
+    background: var(--accent);
+    color: var(--black);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+  }
+  .preis-name {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 1.5rem;
+  }
+  .preis-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .preis-amount span { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 300; color: var(--gray); }
+  .preis-sub { font-size: 0.8rem; color: var(--gray); margin-bottom: 2rem; min-height: 2.5rem; }
+  .preis-divider { height: 1px; background: rgba(240,231,213,0.09); margin-bottom: 1.8rem; }
+  .preis-features { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }
+  .preis-features li { font-size: 0.85rem; color: var(--gray); display: flex; gap: 0.7rem; align-items: flex-start; }
+  .preis-features li::before { content: '–'; color: var(--accent); flex-shrink: 0; }
+  .preis-coming { font-size: 0.78rem; color: rgba(107,107,107,0.6); font-style: italic; margin-top: 2rem; }
+
+  /* ── KONTAKT ── */
+  .kontakt { border-top: 1px solid rgba(240,231,213,0.09); background: #141d2b; }
+  .kontakt-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .kontakt-email {
+    margin-top: 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255,177,98,0.3);
+    padding-bottom: 0.2rem;
+    transition: opacity 0.2s;
+  }
+  .kontakt-email:hover { opacity: 0.75; }
+
+  .kontakt-form { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 3rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray); }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: rgba(240,231,213,0.06);
+    border: 1px solid rgba(240,231,213,0.13);
+    color: var(--white);
+    padding: 0.8rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: #1B2632; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 5vw;
+    border-top: 1px solid rgba(240,231,213,0.09);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer .logo { font-size: 1.1rem; opacity: 1 !important; transform: none !important; }
+  footer p { font-size: 0.78rem; color: var(--gray); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    /* Island: rechts oben, winzig + transparent – Logo bleibt frei */
+    .nav-island {
+      position: fixed !important;
+      display: flex;
+      left: auto !important;
+      right: 1rem;
+      top: 1.1rem;
+      transform: scaleX(0.18) scaleY(0.5) !important;
+      transform-origin: right center;
+      opacity: 0.5 !important;
+      padding: 0.45rem 0.9rem;
+      gap: 0.1rem;
+      background: rgba(15,22,38,0.15) !important;
+      backdrop-filter: blur(8px) saturate(120%);
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
+      border-color: rgba(240,231,213,0.04) !important;
+      box-shadow: none !important;
+      transition:
+        transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        opacity   0.5s ease,
+        left      0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        right     0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        background 0.4s ease !important;
+    }
+    /* ready-Klasse ändert auf Handy nichts – bleibt winzig bis Logo weg */
+    .nav-island.ready {
+      position: fixed !important;
+      transform: scaleX(0.18) scaleY(0.5) !important;
+      transform-origin: right center;
+      opacity: 0.5 !important;
+    }
+    /* Sobald Logo weg: zentrieren, volle Größe, undurchsichtiger */
+    .nav-island.island-centered {
+      position: fixed !important;
+      left: 50% !important;
+      right: auto !important;
+      transform: translateX(-50%) scaleX(1) scaleY(1) !important;
+      transform-origin: center center;
+      opacity: 1 !important;
+      background: rgba(15,22,38,0.55) !important;
+      border-color: rgba(240,231,213,0.09) !important;
+      pointer-events: all !important;
+    }
+    .nav-island:hover {
+      background: rgba(15,22,38,0.25) !important;
+    }
+    .nav-island.island-centered:hover {
+      background: rgba(15,22,38,0.70) !important;
+    }
+    /* Start-Link verstecken */
+    .island-start-link { display: none !important; }
+    #island-start-dot { display: none !important; }
+    /* Leistungen-Link verstecken */
+    a[href="#warum"].mobile-hide { display: none !important; }
+    #warum-dot-mobile { display: none !important; }
+
+    /* Hero: Abstand nach oben deutlich reduzieren */
+    .hero {
+      padding-top: 5rem;
+      padding-bottom: 4rem;
+    }
+
+    .warum-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .leistungen-grid { grid-template-columns: 1fr; }
+    .preise-grid {
+      grid-template-columns: 1fr;
+      display: flex;
+      position: relative;
+      touch-action: pan-y;
+      min-height: 620px;
+      padding-bottom: 3rem;
+    }
+    .preise-carousel-outer {
+      overflow: visible;
+      position: relative;
+      margin: 0 -1.5rem;
+      padding: 0 1.5rem;
+    }
+    .preise-grid .preis-card {
+      background: var(--black) !important;
+    }
+    .preise-grid .preis-card.featured {
+      background: #1a2333 !important;
+    }
+    .preise-grid .preis-card {
+      position: absolute;
+      top: 0;
+      width: 75%;
+      left: 12.5%;
+      transition: transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.45s, scale 0.45s;
+      will-change: transform, opacity;
+      cursor: grab;
+    }
+    .preise-grid .preis-card.pc-active {
+      transform: translateX(0) scale(1);
+      opacity: 1;
+      z-index: 10;
+    }
+    .preise-grid .preis-card.pc-prev {
+      transform: translateX(-72%) translateY(-10%) scale(0.82);
+      opacity: 0.85;
+      z-index: 2;
+      filter: brightness(0.5);
+    }
+    .preise-grid .preis-card.pc-next {
+      transform: translateX(72%) translateY(-10%) scale(0.82);
+      opacity: 0.85;
+      z-index: 2;
+      filter: brightness(0.5);
+    }
+    .preise-grid .preis-card.pc-hidden {
+      transform: translateX(150%) scale(0.7);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+      transition: none;
+    }
+    .preise-dots-mobile {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+    .preise-dots-mobile span {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(240,231,213,0.2);
+      transition: background 0.3s, width 0.3s;
+    }
+    .preise-dots-mobile span.active {
+      background: var(--accent);
+      width: 18px;
+      border-radius: 3px;
+    }
+    .preise-dots-mobile {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 2rem;
+      position: relative;
+      z-index: 20;
+    }
+    .preis-floor { display: block; }
+    .preise-note-desktop { display: none; }
+    .preise-note-mobile {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--gray);
+      line-height: 1.6;
+      text-align: center;
+      margin-top: 0.8rem;
+      position: relative;
+      z-index: 20;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80vw;
+    }
+    .kontakt-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<!-- SKELETON -->
+<div id="skeleton">
+  <div class="sk-orb sk-orb-1"></div>
+
+  <!-- Centered logo placeholder -->
+  <div class="sk-nav" style="justify-content:center;">
+    <div class="sk sk-logo"></div>
+  </div>
+
+  <!-- Hero -->
+  <div class="sk-hero">
+    <div class="sk sk-label"></div>
+    <div class="sk sk-h1-l1"></div>
+    <div class="sk sk-h1-l2"></div>
+    <div class="sk sk-h1-l3"></div>
+    <div class="sk sk-sub" style="margin-top:1rem"></div>
+    <div class="sk sk-sub2"></div>
+    <div class="sk-actions">
+      <div class="sk sk-btn sk-btn-p"></div>
+      <div class="sk sk-btn sk-btn-o"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV: centered logo -->
+<div class="nav-logo-bar">
+  <div class="logo" id="nav-logo">Sharp<span>Site</span></div>
+</div>
+
+<!-- NAV: Dynamic Island pill -->
+<nav class="nav-island" id="nav-island">
+  <a href="#hero" id="island-start" class="island-start-link">Start</a>
+  <div class="island-dot" id="island-start-dot"></div>
+  <a href="#warum" class="mobile-hide">Warum</a>
+  <div class="island-dot" id="warum-dot-mobile"></div>
+  <a href="#leistungen">Leistungen</a>
+  <div class="island-dot" id="leistungen-dot"></div>
+  <a href="#preise">Preise</a>
+  <div class="island-dot"></div>
+  <a href="#kontakt" class="nav-cta" id="island-kontakt">Kontakt</a>
+</nav>
+
+<!-- TIMELINE -->
+<div id="timeline-track">
+  <div id="timeline-fill"></div>
+  <!-- dots injected by JS -->
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+
+  <div class="hero-content">
+    <p class="hero-label">Websites für lokale Unternehmen</p>
+    <h1 id="hero-title">Ihrem Betrieb fehlt<br>noch <em>das Netz.</em></h1>
+    <p class="hero-sub">Ich baue Websites für Handwerker und Dienstleister – klar, professionell und ohne unnötiges Beiwerk.</p>
+    <div class="hero-actions">
+      <a href="#kontakt" class="btn-primary">Kostenlos anfragen</a>
+      <a href="#leistungen" class="btn-outline">Mehr erfahren</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- WARUM -->
+<section class="warum" id="warum">
+  <div class="reveal">
+    <p class="section-label">Warum SharpSite</p>
+    <h2 class="section-title">Für eine Website, die den Besucher zum Kunden macht.</h2>
+    <p class="section-body">Viele Betriebe haben keine Website – oder schlimmer: irgendeine Website. Das kostet täglich das Vertrauen neuer Kunden.</p>
+  </div>
+  <div class="warum-grid">
+    <div class="warum-item reveal">
+      <div class="warum-num">01</div>
+      <h3>Weil der erste Eindruck zählt</h3>
+      <p>Potenzielle Kunden suchen Sie online, bevor sie anrufen. Eine professionelle Website schafft die Grundlage für Vertrauen – noch bevor das erste Gespräch stattgefunden hat.</p>
+    </div>
+    <div class="warum-item reveal">
+      <div class="warum-num">02</div>
+      <h3>Immer erreichbar sein</h3>
+      <p>Ihre Website arbeitet rund um die Uhr. Öffnungszeiten, Leistungen, Kontakt – alles auf einen Blick, ohne dass Sie den Hörer abnehmen müssen.</p>
+    </div>
+    <div class="warum-item reveal">
+      <div class="warum-num">03</div>
+      <h3>Der digitale Auftritt</h3>
+      <p>Ihre Website repräsentiert Ihr Unternehmen, Ihre Arbeit und am Ende auch Sie selbst. Ich gestalte eine professionelle und sympathische Anlaufstelle für jeden, der Sie sucht.</p>
+    </div>
+    <div class="warum-item reveal">
+      <div class="warum-num">04</div>
+      <h3>Lokal gefunden werden</h3>
+      <p>Mit der richtigen Infrastruktur wird es leichter, bei lokalen Suchanfragen in Ihrer Umgebung gefunden zu werden – und damit sichtbar für neue Kunden.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN -->
+<section class="leistungen" id="leistungen">
+  <div class="reveal" style="padding: 0 5vw 0;">
+    <p class="section-label">Was SharpSite bietet</p>
+    <h2 class="section-title">Alles, was Sie für einen starken Auftritt brauchen.</h2>
+  </div>
+
+  <div class="karussell-wrapper reveal">
+    <div class="karussell-track" id="karussell-track">
+
+      <div class="leistung-card">
+        <div class="leistung-counter">01</div>
+        <div class="leistung-card-inner">
+          <span class="leistung-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="32" height="24" rx="2" stroke="#FFB162" stroke-width="1.5" fill="none"/>
+              <line x1="2" y1="9" x2="34" y2="9" stroke="#FFB162" stroke-width="1.5"/>
+              <circle cx="6.5" cy="5.5" r="1.2" fill="#FFB162"/>
+              <circle cx="10.5" cy="5.5" r="1.2" fill="#FFB162"/>
+              <circle cx="14.5" cy="5.5" r="1.2" fill="#FFB162"/>
+              <rect x="6" y="14" width="10" height="7" rx="1" stroke="#FFB162" stroke-width="1.2" fill="none"/>
+              <line x1="20" y1="14" x2="30" y2="14" stroke="#FFB162" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="20" y1="17.5" x2="28" y2="17.5" stroke="#FFB162" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="20" y1="21" x2="26" y2="21" stroke="#FFB162" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="12" y1="26" x2="12" y2="31" stroke="#FFB162" stroke-width="1.5"/>
+              <line x1="7" y1="31" x2="17" y2="31" stroke="#FFB162" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h3>Design & Aufbau</h3>
+          <p>Eine saubere, moderne Website – abgestimmt auf Ihr Unternehmen und Ihre Zielgruppe. Kein Template von der Stange, sondern eine Seite, die auf Sie zugeschnitten ist.</p>
+        </div>
+      </div>
+
+      <div class="leistung-card">
+        <div class="leistung-counter">02</div>
+        <div class="leistung-card-inner">
+          <span class="leistung-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="11" y="2" width="14" height="24" rx="2.5" stroke="#FFB162" stroke-width="1.5" fill="none"/>
+              <line x1="11" y1="7" x2="25" y2="7" stroke="#FFB162" stroke-width="1.2"/>
+              <line x1="11" y1="21" x2="25" y2="21" stroke="#FFB162" stroke-width="1.2"/>
+              <circle cx="18" cy="24.8" r="1" fill="#FFB162"/>
+              <rect x="2" y="10" width="9" height="16" rx="1.5" stroke="#FFB162" stroke-width="1.2" fill="none" opacity="0.5"/>
+              <rect x="25" y="10" width="9" height="16" rx="1.5" stroke="#FFB162" stroke-width="1.2" fill="none" opacity="0.5"/>
+            </svg>
+          </span>
+          <h3>Mobiloptimierung</h3>
+          <p>Die meisten Kunden schauen mit dem Handy. Ihre Seite sieht auf allen Geräten – ob Smartphone, Tablet oder Desktop – einwandfrei aus.</p>
+        </div>
+      </div>
+
+      <div class="leistung-card">
+        <div class="leistung-counter">03</div>
+        <div class="leistung-card-inner">
+          <span class="leistung-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="14" r="8" stroke="#FFB162" stroke-width="1.5" fill="none"/>
+              <circle cx="18" cy="14" r="3" fill="#FFB162" opacity="0.4"/>
+              <line x1="18" y1="22" x2="18" y2="34" stroke="#FFB162" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="11" y1="34" x2="25" y2="34" stroke="#FFB162" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="18" cy="14" r="1.8" fill="#FFB162"/>
+            </svg>
+          </span>
+          <h3>Lokale Auffindbarkeit</h3>
+          <p>Gezielte SEO-Einstellungen, die Ihre Sichtbarkeit in der Region verbessern – damit kaufkräftige Kunden Sie besser finden.</p>
+        </div>
+      </div>
+
+      <div class="leistung-card">
+        <div class="leistung-counter">04</div>
+        <div class="leistung-card-inner">
+          <span class="leistung-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="8" width="30" height="20" rx="2" stroke="#FFB162" stroke-width="1.5" fill="none"/>
+              <polyline points="3,8 18,20 33,8" stroke="#FFB162" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+              <line x1="3" y1="28" x2="12" y2="19" stroke="#FFB162" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="33" y1="28" x2="24" y2="19" stroke="#FFB162" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h3>Kontaktmöglichkeiten</h3>
+          <p>Ob Telefonnummer, E-Mail oder Kontaktformular – Kunden können ganz nach ihren Wünschen Kontakt aufnehmen. So finden Interessenten ohne Umwege zu Ihnen.</p>
+        </div>
+      </div>
+
+      <div class="leistung-card">
+        <div class="leistung-counter">05</div>
+        <div class="leistung-card-inner">
+          <span class="leistung-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="18" r="15" stroke="#FFB162" stroke-width="1.5" fill="none"/>
+              <line x1="18" y1="6" x2="18" y2="10" stroke="#FFB162" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="18" y1="26" x2="18" y2="30" stroke="#FFB162" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="6" y1="18" x2="10" y2="18" stroke="#FFB162" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="26" y1="18" x2="30" y2="18" stroke="#FFB162" stroke-width="1.5" stroke-linecap="round"/>
+              <polyline points="18,12 18,18 23,18" stroke="#FFB162" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <line x1="24" y1="6" x2="20" y2="10" stroke="#FFB162" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+            </svg>
+          </span>
+          <h3>Kurze Ladezeiten</h3>
+          <p>Langsame Websites verlieren Besucher, noch bevor diese die erste Zeile gelesen haben. Ich achte von Anfang an auf schlanken, performanten Code.</p>
+        </div>
+      </div>
+
+      <div class="leistung-card">
+        <div class="leistung-counter">06</div>
+        <div class="leistung-card-inner">
+          <span class="leistung-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="18" cy="12" r="6" stroke="#FFB162" stroke-width="1.5" fill="none"/>
+              <path d="M6 30 C6 24 10 20 18 20 C26 20 30 24 30 30" stroke="#FFB162" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <circle cx="28" cy="10" r="5" fill="#1B2632" stroke="#FFB162" stroke-width="1.2"/>
+              <line x1="28" y1="7.5" x2="28" y2="11" stroke="#FFB162" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="28" cy="12.5" r="0.8" fill="#FFB162"/>
+            </svg>
+          </span>
+          <h3>Persönlicher Support</h3>
+          <p>Gefällt Ihnen etwas nicht? Haben Sie Fragen zum Entwicklungsprozess? Ich lege großen Wert auf Ihre Zufriedenheit – und bleibe auch nach Fertigstellung für Sie erreichbar.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="karussell-nav">
+      <button class="karussell-btn" id="k-prev" aria-label="Zurück">&#8592;</button>
+      <button class="karussell-btn" id="k-next" aria-label="Weiter">&#8594;</button>
+      <div class="karussell-dots" id="k-dots"></div>
+      <div class="karussell-progress">
+        <div class="karussell-progress-fill" id="k-fill"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREISE -->
+<section class="preise" id="preise">
+  <div class="preise-intro reveal">
+    <div>
+      <p class="section-label">Preise</p>
+      <h2 class="section-title">Transparente Pakete.<br>Keine Überraschungen.</h2>
+    </div>
+    <p class="preise-note preise-note-desktop">Einmalige Investition, kein Abo-Zwang. 50 % Anzahlung bei Projektstart, 50 % nach Fertigstellung.</p>
+  </div>
+  <div class="preise-carousel-outer">
+  <div class="preis-spotlight" id="preis-spotlight"></div>
+  <div class="preise-grid">
+    <div class="preis-card featured reveal">
+      <span class="preis-badge">Beliebt</span>
+      <p class="preis-name">Minimal</p>
+      <div class="preis-amount">ab 700 €</div>
+      <p class="preis-sub">Für den einfachen Einstieg ins Netz.</p>
+      <div class="preis-divider"></div>
+      <ul class="preis-features">
+        <li>1 Seite</li>
+        <li>Mobiloptimiert</li>
+        <li>Kontaktformular</li>
+        <li>Favicon</li>
+        <li>Datenschutzerklärung & Impressum</li>
+        <li>1 Korrekturrunde</li>
+      </ul>
+      <a href="#kontakt" class="btn-primary" style="display:inline-block;margin-top:auto;font-size:0.82rem;padding:0.7rem 1.4rem;text-align:center;">Anfragen</a>
+    </div>
+    <div class="preis-card reveal">
+      <p class="preis-name">Standard</p>
+      <div class="preis-amount">ab 1.500 €</div>
+      <p class="preis-sub">Der vollständige Auftritt für Ihren Betrieb.</p>
+      <div class="preis-divider"></div>
+      <ul class="preis-features">
+        <li>Bis zu 5 Seiten</li>
+        <li>Mobiloptimiert</li>
+        <li>Kontaktformular</li>
+        <li>Domain-Einrichtung</li>
+        <li>Google Maps Einbindung</li>
+        <li>SEO-Grundlagen</li>
+        <li>3 Korrekturrunden</li>
+        <li>1 Monat Support nach Launch</li>
+      </ul>
+      <a href="#kontakt" class="btn-outline" style="display:inline-block;margin-top:auto;font-size:0.82rem;padding:0.7rem 1.4rem;">Anfragen</a>
+    </div>
+    <div class="preis-card reveal">
+      <p class="preis-name">Enterprise</p>
+      <div class="preis-amount">ab 3.000 €</div>
+      <p class="preis-sub">Für Betriebe mit besonderen Anforderungen.</p>
+      <div class="preis-divider"></div>
+      <ul class="preis-features">
+        <li>Bis zu 10+ Seiten</li>
+        <li>Mobiloptimiert</li>
+        <li>Kontaktformular</li>
+        <li>Domain-Einrichtung</li>
+        <li>Google Maps Einbindung</li>
+        <li>Erweitertes SEO</li>
+        <li>Terminbuchung / Shop</li>
+        <li>Mehrsprachigkeit (optional)</li>
+        <li>Unbegrenzte Korrekturrunden</li>
+        <li>3 Monate Support nach Launch</li>
+      </ul>
+      <a href="#kontakt" class="btn-outline" style="display:inline-block;margin-top:auto;font-size:0.82rem;padding:0.7rem 1.4rem;">Anfragen</a>
+    </div>
+  </div><!-- /preise-grid -->
+  </div><!-- /preise-carousel-outer -->
+  <div class="preise-dots-mobile" id="preise-dots" style="display:none;">
+    <span></span><span></span><span></span>
+  </div>
+  <p class="preise-note preise-note-mobile">Einmalige Investition, kein Abo-Zwang. 50 % Anzahlung bei Projektstart, 50 % nach Fertigstellung.</p>
+</section>
+<section class="kontakt" id="kontakt">
+  <div class="kontakt-inner">
+    <div class="reveal">
+      <p class="section-label">Kontakt</p>
+      <h2 class="section-title">Sprechen Sie uns an.</h2>
+      <p class="section-body" style="margin-top:1rem;">Schreiben Sie mir kurz, was Sie sich vorstellen – ich melde mich so schnell wie möglich mit einem unverbindlichen Angebot.</p>
+      <a href="mailto:sharpsite@outlook.de" class="kontakt-email">
+        ✉ sharpsite@outlook.de
+      </a>
+    </div>
+    <div class="kontakt-form reveal">
+      <form id="kontakt-formular" action="https://formspree.io/f/mlgzvklg" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vorname">Vorname</label>
+            <input type="text" id="vorname" name="vorname" placeholder="Max" required>
+          </div>
+          <div class="form-group">
+            <label for="nachname">Nachname</label>
+            <input type="text" id="nachname" name="nachname" placeholder="Mustermann" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="betrieb">Betrieb / Unternehmen</label>
+          <input type="text" id="betrieb" name="betrieb" placeholder="z.B. Malerbetrieb Müller">
+        </div>
+        <div class="form-group">
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" name="email" placeholder="max@beispiel.de" required>
+        </div>
+        <div class="form-group">
+          <label for="paket">Ich interessiere mich für</label>
+          <select id="paket" name="paket" required>
+            <option value="">Bitte wählen …</option>
+            <option>Minimal (ab 700 €)</option>
+            <option>Standard (ab 1.500 €)</option>
+            <option>Enterprise (ab 3.000 €)</option>
+            <option>Ich bin unsicher – beraten Sie mich</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="nachricht">Nachricht (optional)</label>
+          <textarea id="nachricht" name="nachricht" placeholder="Was macht Ihr Betrieb? Was wünschen Sie sich?"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" id="submit-btn" style="width:100%;margin-top:0.5rem;text-align:center;border:none;cursor:pointer;">Unverbindlich anfragen</button>
+      </form>
+
+      <!-- Erfolgsmeldung (versteckt bis Formular abgeschickt) -->
+      <div id="form-success" style="display:none; text-align:center; padding: 3rem 1rem;">
+        <div style="font-size:2.5rem; margin-bottom:1rem;">✓</div>
+        <p style="font-family:'DM Serif Display',serif; font-size:1.4rem; margin-bottom:0.8rem;">Anfrage gesendet!</p>
+        <p style="color:var(--gray); font-size:0.9rem;">Ich melde mich so bald wie möglich bei Ihnen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Sharp<span>Site</span></div>
+  <p>© 2026 SharpSite · Websites für lokale Unternehmen</p>
+  <a href="impressum.html" style="font-size:0.78rem; color:var(--gray); text-decoration:none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--gray)'">Impressum</a>
+  <span style="font-size:0.78rem; color:var(--gray);"> · </span>
+  <a href="datenschutz.html" style="font-size:0.78rem; color:var(--gray); text-decoration:none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--gray)'">Datenschutz</a>
+</footer>
+</div><!-- /page-wrap -->
+
+<script>
+  // ── Kontaktformular via Formspree ──
+  const form = document.getElementById('kontakt-formular');
+  const submitBtn = document.getElementById('submit-btn');
+  const successMsg = document.getElementById('form-success');
+
+  if (form) {
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      submitBtn.textContent = 'Wird gesendet …';
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.6';
+      const data = new FormData(form);
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = 'Fehler – bitte erneut versuchen';
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          submitBtn.style.background = '#c0392b';
+        }
+      } catch (err) {
+        submitBtn.textContent = 'Keine Verbindung – bitte erneut versuchen';
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+      }
+    });
+  }
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Skeleton dismiss + nav entrance ──
+  function hideSkeleton() {
+    const sk = document.getElementById('skeleton');
+    if (!sk || sk.classList.contains('hidden')) return;
+    sk.classList.add('hidden');
+
+    // 1) Logo fades in centered
+    const logo = document.getElementById('nav-logo');
+    if (logo) {
+      setTimeout(() => logo.classList.add('visible'), 80);
+    }
+
+    // 2) Island pill springs in 600ms later
+    const island = document.getElementById('nav-island');
+    if (island) {
+      setTimeout(() => island.classList.add('ready'), 680);
+    }
+  }
+
+  if (document.fonts) {
+    document.fonts.ready.then(() => requestAnimationFrame(() => setTimeout(hideSkeleton, 120)));
+  }
+  window.addEventListener('load', () => setTimeout(hideSkeleton, 150));
+  setTimeout(hideSkeleton, 2500);
+
+  // ── Active section highlight in island ──
+  const sections = ['warum','leistungen','preise','kontakt'];
+  const islandLinks = document.querySelectorAll('.nav-island a[href^="#"]');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        islandLinks.forEach(a => {
+          a.classList.toggle('active-section', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) sectionObserver.observe(el);
+  });
+
+  // ── Karussell ──
+  const track   = document.getElementById('karussell-track');
+  const btnPrev = document.getElementById('k-prev');
+  const btnNext = document.getElementById('k-next');
+  const dotsEl  = document.getElementById('k-dots');
+  const fill    = document.getElementById('k-fill');
+  const cards   = track ? track.querySelectorAll('.leistung-card') : [];
+  const total   = cards.length;
+  let current   = 0;
+
+  // Build dots
+  cards.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'k-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(idx) {
+    current = Math.max(0, Math.min(idx, total - 1));
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dotsEl.querySelectorAll('.k-dot').forEach((d, i) =>
+      d.classList.toggle('active', i === current));
+    fill.style.width = `${((current + 1) / total) * 100}%`;
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === total - 1;
+  }
+
+  btnPrev.addEventListener('click', () => goTo(current - 1));
+  btnNext.addEventListener('click', () => goTo(current + 1));
+
+  // Touch / swipe support
+  let startX = 0;
+  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend',   e => {
+    const diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+  });
+
+  // Keyboard left/right when hovering section
+  document.getElementById('leistungen').addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  goTo(0); // init
+
+  // ── Scroll: logo hide + hero parallax + timeline + kontakt pill ──
+  const heroTitle    = document.getElementById('hero-title');
+  const heroSection  = document.getElementById('hero');
+  const navLogo      = document.getElementById('nav-logo');
+  const timelineFill = document.getElementById('timeline-fill');
+  const timelineTrack= document.getElementById('timeline-track');
+  const islandKontakt= document.getElementById('island-kontakt');
+
+  // Build timeline dots for each section
+  const timelineSections = ['hero','warum','leistungen','preise','kontakt'];
+  const tDots = {};
+  timelineSections.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el || !timelineTrack) return;
+    const dot = document.createElement('div');
+    dot.className = 'timeline-dot';
+    timelineTrack.appendChild(dot);
+    tDots[id] = { dot, el };
+  });
+
+  function positionDots() {
+    const trackTop = timelineTrack ? timelineTrack.getBoundingClientRect().top + window.scrollY : 0;
+    Object.values(tDots).forEach(({ dot, el }) => {
+      const elTop = el.getBoundingClientRect().top + window.scrollY;
+      dot.style.top = (elTop - trackTop) + 'px';
+    });
+  }
+  positionDots();
+  window.addEventListener('resize', positionDots);
+
+  window.addEventListener('scroll', () => {
+    const scrollY  = window.scrollY;
+    const docH     = document.documentElement.scrollHeight - window.innerHeight;
+    const heroH    = heroSection.offsetHeight;
+    const progress = Math.min(scrollY / heroH, 1);
+
+    // 1) Logo fades out after ~15% of hero scrolled
+    if (navLogo) {
+      if (scrollY > heroH * 0.12) {
+        navLogo.classList.add('scrolled-away');
+        document.getElementById('nav-island').classList.add('logo-hidden');
+      } else {
+        navLogo.classList.remove('scrolled-away');
+        document.getElementById('nav-island').classList.remove('logo-hidden');
+      }
+    }
+
+    // Mobile: Island zentriert sich erst wenn Logo verschwunden ist (gleicher Threshold)
+    if (window.innerWidth <= 600) {
+      const island = document.getElementById('nav-island');
+      if (scrollY > heroH * 0.12) {
+        island.classList.add('island-centered');
+      } else {
+        island.classList.remove('island-centered');
+      }
+    }
+
+    // 2) Hero title parallax
+    heroTitle.style.transform = `translateY(${-progress * 40}px)`;
+    heroTitle.style.opacity   = 1 - progress * 0.55;
+
+    // 3) Scroll indicator fades
+    const si = document.querySelector('.scroll-indicator');
+    if (si) si.style.opacity = Math.max(0, 1 - progress * 4);
+
+    // 4) Timeline fill travels with scroll
+    if (timelineFill) {
+      const trackH = timelineTrack.offsetHeight;
+      const pct    = scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+      const topPx  = pct * trackH - 80;
+      timelineFill.style.transform = `translateY(${Math.max(0, topPx)}px)`;
+    }
+
+    // 5) Section dots light up as we pass them
+    Object.entries(tDots).forEach(([id, { dot, el }]) => {
+      const elMid = el.getBoundingClientRect().top + el.offsetHeight * 0.3;
+      dot.classList.toggle('passed', elMid < window.innerHeight * 0.6);
+    });
+
+    // 6) Kontakt pill glows when near bottom (last 12% of page)
+    if (islandKontakt) {
+      islandKontakt.classList.toggle('at-bottom', scrollY / docH > 0.88);
+    }
+  }, { passive: true });
+</script>
+
+<script>
+// ── PREISE SWIPE CAROUSEL (mobile only) ──
+(function() {
+  const grid = document.querySelector('.preise-grid');
+  const dots = document.getElementById('preise-dots');
+  const cards = Array.from(grid.querySelectorAll('.preis-card'));
+  const dotSpans = dots ? Array.from(dots.querySelectorAll('span')) : [];
+  let current = 0;
+  let startX = 0;
+  let dragging = false;
+  let isMobile = false;
+
+  function setClasses() {
+    const n = cards.length;
+    cards.forEach((card, i) => {
+      card.classList.remove('pc-active','pc-prev','pc-next','pc-hidden');
+      if (i === current) {
+        card.classList.add('pc-active');
+        card.style.zIndex = 10;
+      } else if (i === (current - 1 + n) % n) {
+        card.classList.add('pc-prev');
+        card.style.zIndex = 2;
+      } else if (i === (current + 1) % n) {
+        card.classList.add('pc-next');
+        card.style.zIndex = 2;
+      } else {
+        card.classList.add('pc-hidden');
+        card.style.zIndex = 1;
+      }
+    });
+    dotSpans.forEach((d, i) => {
+      const dotOrder = [1, 2, 0];
+      d.classList.toggle('active', i === dotOrder[current]);
+    });
+    // Move spotlight over active card
+    const spotlight = document.getElementById('preis-spotlight');
+    if (spotlight && isMobile) {
+      spotlight.style.left = '50%';
+    } else if (spotlight) {
+      const activeCard = cards[current];
+      const gridRect = grid.getBoundingClientRect();
+      const cardRect = activeCard.getBoundingClientRect();
+      const cardCenter = cardRect.left - gridRect.left + cardRect.width / 2;
+      spotlight.style.left = cardCenter + 'px';
+    }
+  }
+
+  function goTo(idx) {
+    const n = cards.length;
+    const prev = current;
+    const next = ((idx % n) + n) % n;
+
+    // Detect the card that would cross through the foreground
+    // When swiping left (next = prev+1): the pc-prev card stays, no crossing
+    // When swiping right (next = prev-1): the pc-next card would cross — jump it instantly
+    const crossingCard = cards[(prev + 1) % n];
+    const isSwipingRight = next === (prev - 1 + n) % n;
+
+    if (isSwipingRight) {
+      // Disable transition, jump crossing card to the left side instantly
+      crossingCard.style.transition = 'none';
+      crossingCard.style.zIndex = 0;
+      crossingCard.classList.remove('pc-prev','pc-next','pc-active','pc-hidden');
+      crossingCard.classList.add('pc-hidden');
+      // Force reflow so the jump registers before re-enabling transition
+      crossingCard.getBoundingClientRect();
+      crossingCard.style.transition = '';
+    }
+
+    current = next;
+    requestAnimationFrame(() => setClasses());
+  }
+
+  function enableMobile() {
+    if (isMobile) return;
+    isMobile = true;
+    dots && (dots.style.display = 'flex');
+    setClasses();
+
+    grid.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+      dragging = true;
+    }, { passive: true });
+
+    grid.addEventListener('touchend', e => {
+      if (!dragging) return;
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) goTo(current + (diff > 0 ? 1 : -1));
+      dragging = false;
+    }, { passive: true });
+  }
+
+  function disableMobile() {
+    if (!isMobile) return;
+    isMobile = false;
+    dots && (dots.style.display = 'none');
+    grid.style.minHeight = '';
+    cards.forEach(c => c.classList.remove('pc-active','pc-prev','pc-next','pc-hidden'));
+  }
+
+  function check() {
+    window.innerWidth <= 768 ? enableMobile() : disableMobile();
+  }
+
+  check();
+  window.addEventListener('resize', check);
+  // Init spotlight on desktop after layout
+  window.addEventListener('load', () => setClasses());
+})();
+
+// ── GLOW CARD pointer tracking (desktop only) ──
+(function() {
+  const preisCards = document.querySelectorAll('.preis-card');
+  document.addEventListener('pointermove', (e) => {
+    if (window.innerWidth <= 768) return;
+    preisCards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--x', (e.clientX - rect.left).toFixed(1));
+      card.style.setProperty('--y', (e.clientY - rect.top).toFixed(1));
+      card.style.setProperty('--xp', ((e.clientX - rect.left) / rect.width).toFixed(2));
+    });
+  });
+})();
+</script>
+<!-- Cookie Banner -->
+<div id="cookie-banner" style="
+  display: none;
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  width: calc(100% - 3rem);
+  max-width: 600px;
+  background: #232f3e;
+  border: 1px solid rgba(255,177,98,0.2);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+">
+  <p style="font-size:0.88rem; color:#C9C1B1; line-height:1.6; margin:0;">
+    Diese Website verwendet Cookies für Google Analytics, um die Nutzung zu analysieren. 
+    Weitere Infos in der <a href="datenschutz.html" style="color:#FFB162; text-decoration:none;">Datenschutzerklärung</a>.
+  </p>
+  <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+    <button id="cookie-accept" style="
+      background: #FFB162;
+      color: #1B2632;
+      border: none;
+      border-radius: 4px;
+      padding: 0.55rem 1.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    ">Akzeptieren</button>
+    <button id="cookie-decline" style="
+      background: transparent;
+      color: #8a8f9a;
+      border: 1px solid rgba(138,143,154,0.3);
+      border-radius: 4px;
+      padding: 0.55rem 1.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    ">Ablehnen</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  const banner = document.getElementById('cookie-banner');
+  const consent = localStorage.getItem('cookie_consent');
+
+  if (!consent) {
+    banner.style.display = 'flex';
+  }
+
+  document.getElementById('cookie-accept').addEventListener('click', function() {
+    localStorage.setItem('cookie_consent', 'accepted');
+    banner.style.display = 'none';
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    gtag('config', 'G-2GS9CMDNBS');
+  });
+
+  document.getElementById('cookie-decline').addEventListener('click', function() {
+    localStorage.setItem('cookie_consent', 'declined');
+    banner.style.display = 'none';
+  });
+})();
+</script>
+</body>
+</html>
